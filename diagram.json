@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-mini", "id": "bb2", "top": 8.2, "left": -405.6, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 9.6, "left": -148.76, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -57.3,
+      "left": 90.6,
+      "attrs": { "temperature": "57.5" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 62.4,
+      "left": -298.15,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -13.2,
+      "left": -293.8,
+      "attrs": { "color": "red" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "h-48", "v-76.8", "h-220.8", "v57.6" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v172.8", "h-297.6", "v-67.2" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v0" ] ],
+    [ "led1:A", "bb2:14t.b", "", [ "$bb" ] ],
+    [ "led1:C", "bb2:13t.b", "", [ "$bb" ] ],
+    [ "r1:1", "bb2:14b.g", "", [ "$bb" ] ],
+    [ "r1:2", "bb2:14t.c", "", [ "$bb" ] ],
+    [ "r1:2", "led1:A", "green", [ "h0" ] ],
+    [ "esp:GND.2", "bb2:13t.c", "black", [ "v-86.4", "h-259.2", "v86.4" ] ],
+    [ "esp:2", "r1:1", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
