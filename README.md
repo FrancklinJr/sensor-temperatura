@@ -41,5 +41,3 @@ Aplicação em MicroPython para o NodeMCU ESP32, simulada no Wokwi. O ESP32 lê 
 3. Envie `/start` para o bot no Telegram, para que ele possa mandar mensagens para você.
 4. Inicie a simulação, digite o limite de temperatura no monitor serial e pressione Enter.
 5. Clique no DHT22 para alterar a temperatura e observar o LED e os alertas.
-
-> O token do bot é uma credencial: não o publique no repositório.
